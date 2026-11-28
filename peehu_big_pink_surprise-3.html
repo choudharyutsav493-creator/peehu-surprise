@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peehu's Little Pink World 💗</title>
+<style>
+:root{--pink:#e85d98;--deep:#b83f79;--soft:#fff1f7;--ink:#87385f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--ink);
+background:radial-gradient(circle at 12% 8%,#fff 0,transparent 28%),linear-gradient(145deg,#fff0f7,#ffd3e5 55%,#ffc2dd);overflow-x:hidden}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:min(100%,490px);padding:27px 22px 23px;text-align:center;background:#ffffffdf;border:1px solid #fff;border-radius:30px;box-shadow:0 20px 60px #bd54802b;backdrop-filter:blur(12px);overflow:hidden}
+.progress{height:6px;background:#f9d5e5;border-radius:20px;margin:0 0 22px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3a2c5,#d94c8a);transition:width .35s}
+.tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#c56a91}
+h1{font-size:clamp(29px,8vw,42px);line-height:1.2;color:#d34e8b;margin:17px 0 8px}
+h2{font-size:25px;color:#c3437e;margin:12px 0}
+p{font-size:15.5px;line-height:1.75;margin:12px auto;max-width:370px}
+.big{font-size:54px;display:block;margin:13px auto;animation:beat 1.25s infinite}
+button{border:0;border-radius:999px;padding:13px 21px;margin:7px 4px;background:linear-gradient(135deg,#f28bb8,#d94c8a);color:white;font-weight:700;font-size:14px;box-shadow:0 8px 20px #d94c8a40;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.96)}
+.secondary{background:#fff;color:#c34a82;border:1px solid #f0a7c6;box-shadow:none}
+.screen{display:none;animation:enter .45s ease both}.screen.active{display:block}
+.note{background:#fff5f9;border:1px dashed #e99cbd;border-radius:21px;padding:17px 15px;margin:16px 0}
+.grid{display:grid;gap:9px;margin:16px 0}
+.reason{padding:13px;border-radius:16px;background:#fff3f8;border:1px solid #f8d2e2;text-align:left;font-size:14px;line-height:1.55}
+.reason b{color:#c3437e}
+.envelope{font-size:76px;animation:bob 2s infinite;margin:8px}
+#gameArea{height:190px;position:relative;margin:12px 0 2px;border-radius:20px;background:#fff4f9;border:1px solid #f8d2e2;overflow:hidden}
+#yesBtn{position:absolute;left:25%;top:70px;min-width:92px}
+#noBtn{position:absolute;left:58%;top:70px;min-width:92px;background:#fff;color:#c34a82;border:1px solid #eea2c2;box-shadow:none}
+#yesBtn,#noBtn{margin:0}
+#gameMsg{min-height:28px;color:#c3437e;font-weight:700;font-size:14px}
+#celebrate{display:none}
+.choice{display:block;width:100%;margin:9px 0}
+.small{font-size:11px;color:#c17a9a;margin-top:18px}
+.float{position:fixed;bottom:-35px;z-index:0;pointer-events:none;opacity:.58;animation:floatUp linear forwards}
+.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall 3.2s linear forwards}
+@keyframes beat{50%{transform:scale(1.16)}}
+@keyframes bob{50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.1}}
+</style>
+</head>
+<body>
+<main><div class="card">
+<div class="progress"><span id="bar"></span></div>
+
+<section class="screen active" data-step="0">
+ <div class="tag">a tiny pink world · made for Peehu</div>
+ <h1>Hiewwwww<br>Meliii Januuuuuuuuuuuu<br><span style="color:#b83f79">Peehuuu 💗</span></h1>
+ <span class="big">🎀💖</span>
+ <p>Helloooo meri pyaari Peehuuu! Aaj aapke liye ek special surprise hai. Dheere-dheere saare pages open karnaaa. 🥺</p>
+ <button onclick="go(1)">Chalooo shuru karein 💌</button>
+</section>
+
+<section class="screen" data-step="1">
+ <div class="tag">chapter 1 · a little hello</div>
+ <div class="envelope">💌</div><h2>Ek letter aaya hai aapke liye!</h2>
+ <p>Is chhote se envelope mein kuch pyaari si baatein chhupi hain. Open karogi? 🌷</p>
+ <button onclick="go(2)">Open my letter 💗</button>
+</section>
+
+<section class="screen" data-step="2">
+ <div class="tag">chapter 2 · from my heart</div><h2>Meriii Peehuuu 🥹</h2>
+ <div class="note">
+  <p>Hiewww meri jaanuuu… main shayad har baar perfect words nahi bol pata, lekin aap mere liye bahut special ho.</p>
+  <p>Aapki chhoti-chhoti baatein, aapki smile aur aapka hona mere din ko aur achha bana dete hain.</p>
+  <p>Bas hamesha khush rehna. Aapki happiness mere liye bahut matter karti hai. 💗</p>
+  <b style="color:#d34f89">Dher saara pyaarrr! ❤️</b>
+ </div>
+ <button onclick="go(3)">Aur aageee 🥺</button>
+</section>
+
+<section class="screen" data-step="3">
+ <div class="tag">chapter 3 · little things</div><h2>Aapki 3 favourite baatein 💞</h2>
+ <div class="grid">
+  <div class="reason">🌷 <b>Aapki smile</b><br>Ek smile aur poora mood achha.</div>
+  <div class="reason">🫶 <b>Aapki baatein</b><br>Random si baatein bhi yaad reh jaati hain.</div>
+  <div class="reason">✨ <b>Aapka hona</b><br>Bas aap ho, aur ye hi bahut special hai.</div>
+ </div>
+ <button onclick="go(4)">Next surpriseee 🎁</button>
+</section>
+
+<section class="screen" data-step="4">
+ <div class="tag">chapter 4 · tiny quiz</div><h2>Peehuuu, ek chhota sa sawaal! 🌸</h2>
+ <p>Agar aapko ek perfect day choose karna ho, toh kya choose karogi?</p>
+ <button class="choice" onclick="quiz('A cozy movie day 🍿')">A cozy movie day 🍿</button>
+ <button class="choice" onclick="quiz('A cute little outing 🌷')">A cute little outing 🌷</button>
+ <button class="choice" onclick="quiz('Bas favourite person ke saath time 💗')">Bas favourite person ke saath time 💗</button>
+ <div id="quizMsg" class="note" style="display:none"></div>
+ <button onclick="go(5)">Chalo next pageee 💕</button>
+</section>
+
+<section class="screen" data-step="5">
+ <div class="tag">chapter 5 · one little promise</div><span class="big">🌸</span>
+ <h2>Ek chhotaaa sa promise</h2>
+ <p>Main hamesha koshish karunga ki aapko respect, care aur khushiyaan doon. Aur jab bhi koi baat ho, hum ek doosre ko pyaar se samjhein aur sunein. 💗</p>
+ <button onclick="go(6)">Ab aata hai main sawaal 😳</button>
+</section>
+
+<section class="screen" data-step="6">
+ <div class="tag">chapter 6 · important question</div>
+ <span class="big">🥺💗</span>
+ <h1 style="font-size:32px">Peehuuu, kya aap<br>mujhse pyaar karti hooo?</h1>
+ <p>Soch samajh ke answer denaaa… heheee 🙈</p>
+ <div id="gameArea">
+  <button id="yesBtn" onclick="yesClicked()">YES 💗</button>
+  <button id="noBtn" type="button">NO 🙈</button>
+ </div>
+ <div id="gameMsg">NO ko pakad ke dikhaooo! 😂</div>
+ <p style="font-size:11px;color:#c17a9a">P.S. Ye bas ek cute sa mazaak hai. 💕</p>
+</section>
+
+<section class="screen" data-step="7">
+ <div class="tag">chapter 7 · yayyyyy!</div>
+ <div id="celebrate" style="display:block">
+  <span class="big">💖🥳💖</span>
+  <h1 style="font-size:35px">YAYYYYY<br>MERIII PEEHUUU!</h1>
+  <p>Heheee, aapne YES choose kiyaaa! Aapke liye dher saara pyaar aur virtual flowersss. 🌷🌷🌷</p>
+  <div class="note"><b style="color:#c3437e">I LOVE YOUUUUU, JANUUUU! 💗</b><br>Aap bahut special ho.</div>
+ </div>
+ <button onclick="go(8)">Last little surprise 🎀</button>
+</section>
+
+<section class="screen" data-step="8">
+ <div class="tag">the last page · not the last smile</div>
+ <span class="big">💐</span>
+ <h1 style="font-size:35px">Only For<br>My Peehuuu 💗</h1>
+ <p>Aapka din hamesha pyaara ho, aap hamesha smile karti raho, aur aapko kabhi ye na bhoolne pade ki aap kitni special ho. 🥹</p>
+ <div class="note"><b style="color:#c3437e">Made with lots and lots of love</b><br>— Aapka Januuu ❤️</div>
+ <button onclick="go(0)">Surprise phir se dekhooo ↻</button>
+</section>
+
+<div class="small">only for Peehu · made with love 🎀</div>
+</div></main>
+<script>
+const screens=[...document.querySelectorAll('.screen')],bar=document.getElementById('bar');
+function go(n){screens.forEach((s,i)=>s.classList.toggle('active',i===n));bar.style.width=(n/8*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+function quiz(answer){const m=document.getElementById('quizMsg');m.style.display='block';m.textContent='Awww, '+answer+' — sounds lovely! 💗';}
+const area=document.getElementById('gameArea'),no=document.getElementById('noBtn'),yes=document.getElementById('yesBtn');
+let noCount=0;
+function moveNo(){
+ const maxX=Math.max(0,area.clientWidth-no.offsetWidth-12),maxY=Math.max(0,area.clientHeight-no.offsetHeight-12);
+ let x=Math.random()*maxX,y=Math.random()*maxY;
+ no.style.left=x+'px';no.style.top=y+'px';noCount++;
+ const msgs=['Heheee, pakad ke dikhaooo! 😂','Oopsieee, bach gaya! 🙈','NO button sharma raha haiii 💗','Itna aasaan nahi haiii! 😝','Arreee, phir se missss! 😂'];
+ document.getElementById('gameMsg').textContent=msgs[Math.min(noCount-1,msgs.length-1)];
+}
+no.addEventListener('pointerenter',moveNo);
+no.addEventListener('click',e=>{e.preventDefault();moveNo();});
+no.addEventListener('touchstart',e=>{e.preventDefault();moveNo();},{passive:false});
+function yesClicked(){go(7);for(let i=0;i<34;i++){setTimeout(()=>{let c=document.createElement('span');c.className='confetti';c.textContent=['💗','💖','🌸','✨','💕'][Math.floor(Math.random()*5)];c.style.left=Math.random()*100+'vw';c.style.fontSize=(17+Math.random()*18)+'px';c.style.animationDuration=(2.2+Math.random()*2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)},i*55);}}
+function floatHeart(){const e=document.createElement('span');e.className='float';e.textContent=['♡','💗','💕','✧','🌸'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(15+Math.random()*20)+'px';e.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),14500)}
+setInterval(floatHeart,600);
+</script>
+</body></html>
